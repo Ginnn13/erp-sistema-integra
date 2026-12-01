@@ -1,0 +1,149 @@
+.public-site { --public-ink:#12262e; --public-green:#0b6458; background:#fafaf7; color:var(--public-ink); display:flex; min-height:100dvh; flex-direction:column; }
+.public-site main { flex:1; min-width:0; }
+.public-container { width:min(1130px,calc(100% - 48px)); margin-inline:auto; }
+.public-header { border-bottom:1px solid #e1e8e5; background:#fff; }
+.public-header-inner,.public-footer-inner { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+.public-header-inner { min-height:74px; }
+.public-header nav { display:flex; gap:clamp(7px,2.5vw,30px); }
+.public-header nav a { display:inline-block; color:#34515a; background:transparent; font-weight:650; padding:7px 1px; }
+.public-header nav a:hover,.public-footer a:hover { color:#0b6458; text-decoration:underline; }
+.staff-link { border:1px solid #b8cdc8; border-radius:8px; padding:9px 12px; color:#114d46; text-decoration:none; font-size:.86rem; font-weight:650; white-space:nowrap; }
+.staff-link:hover { background:#eaf4ef; }
+.public-hero { background:#102b35; color:white; position:relative; isolation:isolate; overflow:hidden; }
+.public-hero::before { content:""; position:absolute; z-index:-1; inset:0; background:
+  linear-gradient(90deg,#0b2430 0%,#0b2430ed 27%,#0b243076 57%,#0b24301c 100%),
+  url("/images/transporte-andino.webp") center 58%/cover no-repeat; }
+.public-hero-inner { min-height:470px; display:flex; align-items:center; padding-block:64px 68px; }
+.public-hero-copy { max-width:670px; }
+.public-hero h1 { font-size:clamp(3rem,6.2vw,5.25rem); line-height:.99; letter-spacing:-.07em; font-weight:760; text-wrap:balance; }
+.public-hero p { max-width:435px; color:#e3efee; line-height:1.55; font-size:clamp(1rem,2vw,1.17rem); margin-block:21px 25px; }
+.public-cta { display:inline-flex; align-items:center; gap:21px; padding:12px 15px; min-height:47px; border-radius:8px; text-decoration:none; color:#132e31; background:#d7f4e8; font-weight:750; }
+.public-cta:hover { background:white; }
+.public-services { padding-block:37px 54px; }
+.public-services > h2 { font-size:clamp(1.45rem,3vw,2rem); margin-bottom:17px; }
+.public-service-grid,.terminal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.public-service-grid article,.public-card { min-width:0; border:1px solid #dce4df; background:#fff; border-radius:12px; padding:19px 22px; }
+.public-service-grid article { display:flex; flex-direction:column; gap:8px; }
+.public-service-grid h3 { margin:0; font-size:1.08rem; letter-spacing:-.02em; }
+.public-service-grid p,.terminal-card p { color:#50676b; line-height:1.5; }
+.public-service-grid a { margin-top:auto; padding-top:7px; font-weight:650; width:fit-content; }
+.public-footer { border-top:1px solid #e1e8e5; background:#eff3ee; padding:block:22px; }
+.public-footer-inner { flex-wrap:wrap; }
+.public-footer-inner > span { color:#50676b; font-size:.86rem; }
+.public-footer-inner > a:last-child { font-size:.86rem; }
+.public-subpage { padding-block:clamp(32px,6vw,60px); }
+.public-page-heading { margin-bottom:22px; }
+.public-page-heading h1 { font-size:clamp(2rem,5vw,3.35rem); line-height:1; letter-spacing:-.055em; }
+.public-page-heading p { margin-top:10px; max-width:60ch; color:#50676b; line-height:1.55; }
+.public-filter { margin-bottom:17px; display:flex; align-items:end; flex-wrap:wrap; gap:9px 11px; }
+.public-filter label { display:grid; gap:6px; font-size:.88rem; font-weight:650; flex:1 1 195px; max-width:370px; }
+.public-filter a { padding:9px 5px; }
+.terminal-card > span { color:#4c6b69; font-size:.8rem; }
+.terminal-card h2 { margin:6px 0; }
+.terminal-card a { display:inline-block; margin-top:8px; }
+.tracking-space { display:grid; gap:15px; max-width:720px; }
+.track-form label { display:block; font-weight:700; margin-bottom:8px; }
+.track-control,.track-summary { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+.track-control input { flex:1 1 190px; }
+.track-summary { justify-content:space-between; padding-bottom:16px; border-bottom:1px solid #e1e8e5; }
+.track-summary p { margin-top:5px; color:#50676b; }
+.track-state { background:#dff4e9; color:#175140; border-radius:20px; padding:6px 11px; font-size:.86rem; }
+.track-result h3 { margin:16px 0 10px; font-size:1rem; }
+.track-events { list-style:none; padding:0; margin:0; }
+.track-events li { display:grid; gap:3px; position:relative; margin-left:6px; padding:0 0 16px 15px; border-left:2px solid #d6e9e3; }
+.track-events li::before { content:""; position:absolute; left:-6px; top:4px; background:#287e6e; width:10px; height:10px; border-radius:50%; }
+.track-events li span { color:#516d70; font-size:.86rem; }
+.track-events li:last-child { padding-bottom:0; }
+.skip-link { position:fixed; left:8px; top:8px; transform:translateY(-150%); z-index:10; background:white; color:#12323a; padding:8px; }
+.skip-link:focus { transform:translateY(0); }
+@media (max-width:760px) {
+  .public-container { width:calc(100% - 32px); }
+  .public-header-inner { flex-wrap:wrap; gap:8px 12px; padding-block:12px 8px; }
+  .public-header nav { order:3; width:100%; overflow:auto; gap:18px; }
+  .public-hero-inner { min-height:375px; padding-block:46px; }
+  .public-hero::before { background:linear-gradient(90deg,#102b35f0,#102b3575),url("/images/transporte-andino.webp") 62% 55%/cover no-repeat; }
+  .public-service-grid,.terminal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  .public-hero h1 { font-size:clamp(2.65rem,10vw,3.25rem); }
+  .public-service-grid,.terminal-grid { grid-template-columns:1fr; }
+  .public-card,.public-service-grid article { padding:16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-hero::before {
+    animation: public-hero-settle 1750ms cubic-bezier(.18,.72,.28,1) both;
+  }
+
+  .public-hero h1,
+  .public-hero p,
+  .public-hero .public-cta,
+  .public-page-heading,
+  .track-result {
+    animation: public-enter 510ms cubic-bezier(.2,.72,.32,1) both;
+  }
+
+  .public-hero p { animation-delay: 85ms; }
+  .public-hero .public-cta { animation-delay: 155ms; }
+
+  .public-header nav a {
+    transition: color 160ms ease;
+  }
+
+  .public-cta,
+  .staff-link {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .public-cta span,
+  .staff-link span,
+  .public-service-grid a span {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  :is(.public-cta, .staff-link, .public-service-grid a):is(:hover, :focus-visible) span {
+    transform: translateX(4px);
+  }
+
+  .public-service-grid article {
+    transition: border-color 200ms ease, box-shadow 200ms ease, translate 200ms ease;
+  }
+
+  .public-service-grid article:focus-within {
+    border-color: #9fc9bb;
+    box-shadow: 0 8px 26px #16443d14;
+    translate: 0 -3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .public-service-grid article:hover {
+      border-color: #9fc9bb;
+      box-shadow: 0 8px 26px #16443d14;
+      translate: 0 -3px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .public-service-grid article {
+      animation: public-card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes public-hero-settle {
+  from { transform: scale(1.055); }
+  to { transform: scale(1); }
+}
+
+@keyframes public-enter {
+  from { opacity: .3; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes public-card-reveal {
+  from { opacity: .62; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

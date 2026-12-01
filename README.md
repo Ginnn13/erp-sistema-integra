@@ -1,25 +1,50 @@
-# Sistema Integra
+# Integra Envíos
 
-Prototipo web responsive del ERP **Sistema de Gestión de Transporte y Encomiendas con IA (J-I-K)**. La aplicación convierte los 16 flujos IFML del capítulo 11 en interfaces navegables para escritorio y móvil.
+Portal público y ERP privado para transporte interprovincial y encomiendas. Next.js usa PostgreSQL de Neon desde el servidor.
 
-## Módulos
+| Ruta | Uso |
+| --- | --- |
+| `/` | Portal público |
+| `/rastreo` | Consulta de estado e historial por código de guía |
+| `/terminales` | Directorio de terminales activos |
+| `/salidas` | Horarios de servicios programados con recursos asignados |
+| `/login` | Acceso de personal con una cuenta existente |
+| `/admin` y `/admin/<sección>` | Gestión de operaciones J, K e I, según el rol |
 
-- Gestión de Encomiendas y Clientes (J): 8 flujos.
-- Gestión de Transporte y Rutas (K): 4 flujos.
-- Seguimiento, Entrega y Analítica (I): 4 flujos.
+El panel valida la sesión en el servidor. Cada operación vuelve a comprobar la cuenta activa y los permisos de su rol. El rastreo público devuelve el estado, las fechas y los terminales del envío. Las credenciales y la conexión a Neon se mantienen en el servidor.
 
-## Ejecución local
+## Ejecutar en el equipo local
 
-No requiere instalación ni compilación. Puede abrirse `index.html` directamente o servirse con cualquier servidor HTTP estático.
+Requiere Node.js 22 o posterior y la base PostgreSQL de Integra.
+
+1. Ejecuta `npm ci`.
+2. Copia `.env.example` a `.env.local` si todavía no existe.
+3. Configura `DATABASE_URL` con la URL de Neon. Genera un secreto aleatorio con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` y úsalo como `SESSION_SECRET`.
+4. Ejecuta `npm run dev` y abre [127.0.0.1:3000](http://127.0.0.1:3000).
+
+Si la base ya tiene el esquema y cuentas activas, inicia sesión con una de esas cuentas. En una base vacía, ejecuta `db/schema.sql` una sola vez y crea una cuenta de operaciones con el comando:
 
 ```powershell
-npx serve .
+npm run usuario -- correo@empresa.pe DNI "Nombre" "Apellido" "Administrador"
 ```
 
-## Tecnologías
+El comando lee `INTEGRA_PASSWORD` del entorno. Usa un DNI de ocho dígitos y una contraseña propia. También acepta los roles `Vendedor` y `Conductor`. Vincula la cuenta a la ficha del conductor para asignarle sus servicios.
 
-- HTML5 semántico
-- CSS3 responsive
-- JavaScript ES6
+## Despliegue
 
-Los datos y operaciones del prototipo son simulados con fines académicos.
+Configura `DATABASE_URL`, `SESSION_SECRET` y `APP_ORIGIN` como variables privadas del servicio Node.js. `APP_ORIGIN` debe ser el origen HTTPS público, como `https://envios.empresa.pe`. Usa `npm ci` y `npm run build` en el paso de compilación y `npm start` para servir la aplicación. El proveedor puede asignar el puerto mediante `PORT`.
+
+Usa una credencial de Neon rotada antes de publicar. Despliega inicialmente un proceso de aplicación, porque los límites de intentos se mantienen en memoria por proceso. Las cuentas desactivadas y los cambios de contraseña se comprueban al validar la sesión.
+
+## Operación
+
+- **J** gestiona clientes, terminales, tarifas, encomiendas, cotizaciones, comprobantes, reservas y embarque.
+- **K** administra flota, conductores, rutas, servicios, asignaciones, carga, manifiestos y bitácora.
+- **I** administra entregas con clave, eventos, incidencias, reprogramaciones, devoluciones y analítica.
+- Los pagos y comprobantes registran operaciones internas. Las guías y comprobantes pueden imprimirse o guardarse como PDF. Los manifiestos y resúmenes analíticos se descargan en CSV.
+
+## Imagen de portada
+
+Se generó con la herramienta integrada ImageGen y se guarda en `public/images/transporte-andino.webp`. Prompt utilizado:
+
+> Create a photorealistic landscape website hero photograph for a Peruvian intercity parcel and transportation business. At blue hour shortly after sunrise, a modern white medium-duty unbranded box truck drives on a well-maintained Peruvian mountain highway, heading down the road into coastal Andean foothills, expansive layers of dusty mountains, distant soft haze and cool teal-blue shadows, believable road markings. Premium commercial editorial photography, restrained muted slate and warm sandstone colors, natural lens and lighting. Place the truck on the right half, medium scale, three-quarter rear view, with breathing room around it. Frame in widescreen landscape 16:9, keep center right usable when cropped, road and dark terrain across left area with clean negative space. No text, no logos, no readable plates, no UI, no watermark.
