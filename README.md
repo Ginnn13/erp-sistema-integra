@@ -21,7 +21,7 @@ Requiere Node.js 22 o posterior y la base PostgreSQL de Integra.
 2. Copia `.env.example` a `.env.local` si todavía no existe.
 3. Configura `DATABASE_URL` con la URL de Neon. Genera un secreto aleatorio con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` y úsalo como `SESSION_SECRET`.
 4. Ejecuta `npm run dev` y abre [127.0.0.1:3000](http://127.0.0.1:3000).
-
+5. Genera una contraseña : node -e "console.log(require('bcryptjs').hashSync('12345678', 10))"
 Si la base ya tiene el esquema y cuentas activas, inicia sesión con una de esas cuentas. En una base vacía, ejecuta `db/schema.sql` una sola vez y crea una cuenta de operaciones con el comando:
 
 ```powershell
